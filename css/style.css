@@ -1,0 +1,73 @@
+:root{
+  --ink:#0b0714; --bg:#140b22; --panel:#1d1230; --line:#3a2a55;
+  --red:#e8433f; --gold:#ffc94a; --jade:#39d98a; --moon:#cfd6ff;
+  --violet:#7f6bff; --text:#f2ecff; --dim:#9d8fc0;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; color:var(--text); font:14px/1.45 "Segoe UI",system-ui,sans-serif;
+  background:
+    radial-gradient(1100px 600px at 78% -10%, rgba(127,107,255,.20), transparent 60%),
+    radial-gradient(900px 520px at 12% 110%, rgba(232,67,63,.14), transparent 60%),
+    linear-gradient(180deg,#170d29 0%, #0b0714 70%);
+  display:flex; align-items:center; justify-content:center;
+}
+#app{width:min(1100px,97vw); display:flex; flex-direction:column; gap:10px; padding:12px 0}
+#topbar{
+  display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
+  background:linear-gradient(90deg, rgba(29,18,48,.92), rgba(20,11,34,.92));
+  border:1px solid var(--line); border-radius:12px; padding:8px 14px;
+  box-shadow:0 6px 24px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.05);
+}
+.brand{display:flex; align-items:baseline; gap:10px}
+.mark{font-size:22px; color:var(--red); text-shadow:0 0 14px rgba(232,67,63,.7); transform:translateY(2px)}
+.title{font-weight:800; letter-spacing:.14em; font-size:16px;
+  background:linear-gradient(90deg,var(--gold),#fff2c9 45%,var(--gold));
+  -webkit-background-clip:text; background-clip:text; color:transparent;}
+.tag{color:var(--dim); font-size:12px; letter-spacing:.08em}
+.controls{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.ctl{display:flex; align-items:center; gap:6px; color:var(--dim); font-size:12px; letter-spacing:.06em}
+select,.btn{
+  appearance:none; background:var(--panel); color:var(--text);
+  border:1px solid var(--line); border-radius:8px; padding:6px 10px;
+  font:600 12px/1 "Segoe UI",system-ui,sans-serif; letter-spacing:.05em; cursor:pointer;
+  transition:border-color .15s, box-shadow .15s, transform .05s;
+}
+select{padding-right:22px;
+  background-image:linear-gradient(45deg,transparent 50%,var(--gold) 50%),linear-gradient(135deg,var(--gold) 50%,transparent 50%);
+  background-position:calc(100% - 13px) 55%, calc(100% - 9px) 55%;
+  background-size:4px 4px; background-repeat:no-repeat;}
+select:hover,.btn:hover{border-color:var(--gold); box-shadow:0 0 0 1px rgba(255,201,74,.25), 0 0 16px rgba(255,201,74,.18)}
+.btn:active{transform:translateY(1px)}
+.btn[aria-pressed="false"]{color:var(--dim); border-color:var(--line)}
+:focus-visible{outline:2px solid var(--gold); outline-offset:2px}
+#stage{position:relative; border-radius:14px; overflow:hidden;
+  border:1px solid var(--line);
+  box-shadow:0 18px 60px rgba(0,0,0,.6), 0 0 0 1px rgba(127,107,255,.12), 0 0 44px rgba(127,107,255,.10);}
+canvas{display:block; width:100%; height:auto; image-rendering:pixelated; background:#0d0716}
+#hint{color:var(--dim); font-size:12px; text-align:center; letter-spacing:.04em}
+#touch{position:absolute; inset:auto 0 0 0; display:flex; justify-content:space-between;
+  padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px)); pointer-events:none}
+#touch[hidden]{display:none}
+#touch .pad{display:flex; gap:8px; pointer-events:auto}
+#touch button{
+  width:48px; height:48px; border-radius:50%; border:1px solid var(--line);
+  background:rgba(29,18,48,.72); color:var(--text); font-size:17px;
+  backdrop-filter:blur(3px); touch-action:none; user-select:none; -webkit-user-select:none;
+}
+#touch button.strike{width:60px; height:60px; border-color:var(--red); color:var(--gold); font-size:22px}
+#touch button:active{background:rgba(232,67,63,.5)}
+::-webkit-scrollbar{width:10px; height:10px}
+::-webkit-scrollbar-track{background:var(--ink)}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--violet),var(--red)); border-radius:6px; border:2px solid var(--ink)}
+::-webkit-scrollbar-thumb:hover{background:var(--gold)}
+@media (max-width:720px){
+  .tag{display:none}
+  #hint{font-size:11px}
+  .controls{width:100%; justify-content:flex-end}
+}
+@media (max-height:600px){
+  #touch button{width:42px; height:42px; font-size:15px}
+  #touch button.strike{width:52px; height:52px; font-size:19px}
+}

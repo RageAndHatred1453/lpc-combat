@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LPC KOMBAT — дуэль под луной</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <span class="mark">刀</span>
+      <span class="title">LPC KOMBAT</span>
+      <span class="tag">дуэль под луной</span>
+    </div>
+    <div class="controls">
+      <label class="ctl">сложность
+        <select id="difficulty">
+          <option value="easy">ученик</option>
+          <option value="normal" selected>воин</option>
+          <option value="hard">мастер</option>
+        </select>
+      </label>
+      <button id="btnSound" class="ctl btn" aria-pressed="true">🔊 звук</button>
+      <button id="btnPause" class="ctl btn">⏸ пауза</button>
+      <button id="btnRestart" class="ctl btn">↻ заново</button>
+    </div>
+  </header>
+
+  <main id="stage">
+    <canvas id="game" width="960" height="540"></canvas>
+    <div id="touch" hidden>
+      <div class="pad left">
+        <button data-k="KeyA">◀</button>
+        <button data-k="KeyD">▶</button>
+        <button data-k="KeyW">▲</button>
+        <button data-k="KeyS">🛡</button>
+      </div>
+      <div class="pad right">
+        <button data-k="KeyF" class="strike">⚔</button>
+      </div>
+    </div>
+  </main>
+
+  <footer id="hint">
+    P1: A/D ходьба · W прыжок · S блок · F удар &nbsp;|&nbsp; P2: ←/→ · ↑ · ↓ · K
+    &nbsp;|&nbsp; P пауза · M звук · R заново
+    &nbsp;|&nbsp; <a href="credits.txt" target="_blank" rel="noopener" style="color:var(--gold)">авторы спрайтов</a>
+  </footer>
+</div>
+
+<script src="js/canvas.js"></script>
+<script src="js/config.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/loader.js"></script>
+<script src="js/input.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/fighter.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/game.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
